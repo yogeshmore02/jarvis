@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>J.A.R.V.I.S.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="jarvis-token" content="{{TOKEN}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23041018'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%239fe8f5' stroke-width='4' stroke-dasharray='5 2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23dff7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css"></head><body>
+<header class="panel"><div><h1>J.A.R.V.I.S. <i>//</i> PERSONAL AI CORE</h1>
+<p>SYSTEM STATUS: <span id="s-state">STARTING</span><i>|</i>MODEL: <span id="s-model"></span><i>|</i>POWER: <span id="s-power">UNKNOWN</span><i>|</i>NETWORK: <span id="s-net"></span><i>|</i><span id="clock"></span></p></div>
+<div class="toggles"><button id="wake" aria-pressed="false" title="Answers when you say Hey Jarvis">HEY JARVIS</button><button id="always" aria-pressed="false" title="Keeps the conversation open, so you never need to say Hey Jarvis">ALWAYS ON</button><button id="mute" aria-pressed="false">MUTE VOICE</button><button id="new">NEW CHAT</button><button id="quit">SHUT DOWN</button></div></header>
+<nav id="tabs" role="tablist" aria-label="Panels"></nav>
+<div id="grid">
+<div id="left">
+ <section class="panel"><h2>JARVIS ARCHITECTURE</h2><div class="tree" id="tree"></div></section>
+ <section class="panel"><h2>LIVE TELEMETRY</h2><canvas id="wave" aria-hidden="true"></canvas>
+  <dl class="nums"><div><dt>LAST REPLY</dt><dd id="n-reply">None yet</dd></div><div><dt>MESSAGES</dt><dd id="n-msgs">0</dd></div><div><dt>NOTES</dt><dd id="n-notes">0</dd></div></dl></section>
+ <section class="panel grow"><h2>EVENT STREAM</h2><div id="stream" aria-hidden="true"></div></section>
+</div>
+<section class="panel" id="center"><h2>NEURAL CORE <i>//</i> <span id="corestate">STANDBY</span></h2>
+ <button id="core" aria-label="Talk to Jarvis"><svg id="hud" viewBox="-200 -150 400 300" aria-hidden="true"></svg><canvas id="brain" aria-hidden="true"></canvas>
+  <span class="tag a">SPEECH CORE<br><b id="t-speech"></b></span><span class="tag b">ACTIVE MODEL<br><b id="t-model"></b></span><span class="tag c">PERSONAL MEMORY<br><b id="t-notes"></b></span><span class="tag d">SERVICES<br><b id="t-svc"></b></span></button>
+ <div id="status" role="status"></div>
+ <div class="minis"><div class="mini"><h3>CPU LOAD <b id="m-cpu"></b></h3><canvas id="c-cpu" aria-hidden="true"></canvas></div><div class="mini"><h3>MEMORY IN USE <b id="m-mem"></b></h3><canvas id="c-mem" aria-hidden="true"></canvas></div><div class="mini"><h3>REPLY TIMES <b id="m-rep"></b></h3><canvas id="c-rep" aria-hidden="true"></canvas></div></div>
+</section>
+<section class="panel" id="right"><h2 id="righttitle"></h2>
+ <div class="tab" data-tab="chat"><div id="log" aria-live="polite"></div></div>
+ <div class="tab" data-tab="notes" hidden><h3>ABOUT YOU</h3><p class="dim">Kept on this PC. Jarvis adds to this list when you tell it about yourself. The notes are sent to the AI model you use so it can tailor its answers.</p><div id="notes"></div>
+  <form id="noteform"><input id="note" placeholder="Add a note about you" aria-label="New note" maxlength="500"><select id="cat" aria-label="Category"></select><button class="primary">ADD NOTE</button></form>
+  <h3>CHAT HISTORY</h3><p class="dim">Kept on this PC. Ask Jarvis about anything you discussed before.</p><button id="wipe">DELETE CHAT HISTORY</button></div>
+ <div class="tab" data-tab="tasks" hidden><h3>RUNNING IN THE BACKGROUND</h3><div id="tasks"></div><p class="dim">Ask for a longer job, for example “compare electric cars in the background”. Jarvis tells you when it is finished. Documents are saved in the workspace\reports folder.</p></div>
+ <div class="tab" data-tab="services" hidden><h3>CONNECTED SERVICES</h3><div id="svc">Connecting</div></div>
+ <div class="tab" data-tab="safety" hidden><h3>WHAT JARVIS MAY DO</h3><table><tr><td>Read calendar, create events<td class="ok">ALLOWED<tr><td>Spotify in Chrome<td class="ok">ALLOWED<tr><td>Search the web, open apps<td class="ok">ALLOWED<tr><td>Personal notes and past chats<td class="ok">ALLOWED<tr><td>Events with guests, changing or deleting events<td class="warn">ASKS<tr><td>Other websites in Chrome<td class="warn">ASKS<tr><td>Commands, files and drafts<td class="warn">ASKS<tr><td>Sending email<td class="no">BLOCKED</table></div>
+ <div class="tab" data-tab="settings" hidden>
+  <h3>THEME</h3><div id="themes" role="radiogroup" aria-label="Theme"></div>
+  <div class="sliders" id="looks"></div>
+  <label class="field">INTERFACE FONT<select id="font"><option value="0">Condensed</option><option value="1">Standard</option><option value="2">Monospace</option></select></label>
+  <hr><h3>JARVIS</h3><label class="field">AI MODEL<select id="model"></select></label><label class="field">VOICE<select id="voice"></select></label>
+  <div class="sliders" id="manner"></div><p class="dim">Changes save automatically.</p><button id="reset">RESET TO DEFAULT</button></div>
+</section></div>
+<footer class="panel"><form id="form"><span id="dots" aria-hidden="true"></span><input id="text" placeholder="Message Jarvis" aria-label="Message Jarvis" autocomplete="off"><button class="primary">SEND</button><button type="button" id="stop">STOP</button></form></footer>
+<dialog id="keybox"><form id="keyform"><h3>CONNECT GEMINI</h3><p>Create a key at aistudio.google.com/apikey, then paste it here. Windows encrypts it for your account on this PC. On Gemini's free tier, Google may use your messages to improve its products.</p>
+<input id="key" type="password" autocomplete="off" aria-label="Gemini API key" placeholder="Gemini API key"><div id="keyerr" class="no" role="alert"></div><button class="primary">CONNECT</button> <button type="button" id="keyno">CANCEL</button></form></dialog>
+<script src="/echo.js"></script><script src="/core.js"></script><script src="/app.js"></script></body></html>

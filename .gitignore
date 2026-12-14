@@ -1,0 +1,12 @@
+# Personal: settings, notes, chats, browser profile, logs
+config.json
+workspace/
+edge-profile/
+*.log
+.env
+*.key
+
+# Generated
+jarvis.ico
+__pycache__/
+.venv/

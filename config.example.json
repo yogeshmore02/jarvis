@@ -1,0 +1,8 @@
+{
+  "model": "opus",
+  "effort": "low",
+  "port": 8765,
+  "call_me": "sir",
+  "chrome_profile": "Default",
+  "use_api_key": true
+}
