@@ -125,8 +125,10 @@ Issues and pull requests are welcome. Please run the tests first, and add one if
 
 ## Credits and license
 
-Created by [yogeshmore02](https://github.com/yogeshmore02), with code written with Claude Code. Inspired by [friday-tony-stark-demo](https://github.com/SAGAR-TAMANG/friday-tony-stark-demo). The wake word uses [openWakeWord](https://github.com/dscripka/openWakeWord).
+Created by **Yogesh More** ([@yogeshmore02](https://github.com/yogeshmore02)), built with Claude Code. Inspired by [friday-tony-stark-demo](https://github.com/SAGAR-TAMANG/friday-tony-stark-demo). The wake word uses [openWakeWord](https://github.com/dscripka/openWakeWord).
 
-The code is under the [MIT License](LICENSE). The "Hey Jarvis" wake word model is downloaded during setup and has its own license, which allows **non-commercial use only**.
+The code is under the [MIT License](LICENSE). Copies must keep the copyright notice. If you build on Jarvis, please also credit Yogesh More and link to [this repository](https://github.com/yogeshmore02/jarvis).
+
+The "Hey Jarvis" wake word model is downloaded during setup and has its own license, which allows **non-commercial use only**.
 
 This is a fan project. It is not connected to or endorsed by Marvel, Disney, Anthropic or Google.
